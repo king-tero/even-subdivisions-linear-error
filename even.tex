@@ -1,0 +1,727 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A linear error term for asymmetric extremal numbers of even subdivisions},
+ pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory},
+ pdfkeywords={even subdivisions, asymmetric extremal numbers, branching random walks}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Inc}{\operatorname{Inc}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\title{\bfseries A linear error term for asymmetric extremal numbers of even subdivisions}
+\author{Bernardo Quintero\\[-1pt]
+\small\href{https://orcid.org/0009-0001-4667-150X}{ORCID 0009-0001-4667-150X}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+Jiang and Longbrake asked whether the logarithm in the error term of
+their bounds for even subdivisions can be removed. We prove that it
+can, both for subdivisions of multigraphs and for the sharper bound
+for simple subdivisions of complete bipartite graphs. A branching
+random walk gives compatible weights to a tree and all its subtrees.
+This lets us discard paths with too few extensions without passing to
+an almost biregular subgraph. We extend the sharper bound to even
+subdivisions of incidence graphs of $s$-uniform, $s$-partite
+hypergraphs with a common vertex. For paths of length two the
+partition assumption can be dropped.
+\end{abstract}
+
+\section{Introduction}
+
+How many edges force a subdivision when the two sides of the host
+graph can have very different sizes? For positive integers $m\le n$, write $\ex(m,n,H)$
+for the maximum number of edges in a bipartite graph with parts of
+sizes $m,n$ that contains no copy of $H$. We allow either orientation
+of the bipartition in each connected component. All graphs are finite. Host graphs
+are simple and the multigraphs we subdivide are loopless. Every
+forbidden pattern, including a hypergraph, has at least one edge.
+
+Write $F^{(L)}$ for the graph obtained by replacing every edge of $F$
+by a path of length $L$. All internal vertices are new and distinct,
+including those on paths replacing parallel edges. Throughout,
+$L=2k$ for an integer $k\ge1$. Constants in the bounds may depend on $L$ and
+the fixed graph or hypergraph being subdivided.
+
+\begin{theorem}\label{thm:multi}
+For every fixed multigraph $F$,
+\[
+ \ex(m,n,F^{(L)})=O\bigl(m^{1/2+1/L}\sqrt n+n\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:simple}
+For $2\le s\le t$,
+\[
+ \ex(m,n,K_{s,t}^{(L)})=
+ O\bigl(m^{1/2+(1-1/s)/L}\sqrt n+n\bigr).
+\]
+\end{theorem}
+
+Janzer proved the corresponding bounds in an unrestricted host
+\cite[Theorem~1.6]{Jlong}, \cite[Theorem~1.4]{Jbip}. In the first
+reference the subdivision parameter counts internal vertices.
+Jiang and Longbrake \cite[Theorems~1.6 and~1.7]{JL} obtained both
+asymmetric bounds with $n\log m$ in place of $n$. They asked in
+Section~6.1 whether $O(n)$ suffices. Theorems~\ref{thm:multi}
+and~\ref{thm:simple} answer this question. A multigraph on $p$
+vertices of maximum edge multiplicity $r$ is contained in the
+complete multigraph with $r$ edges on each pair. Thus
+Theorem~\ref{thm:multi} includes both of their bounds for multiple
+paths. The case $s=1$ of the simple bound follows from the elementary
+linear bound for a fixed tree.
+
+The improvement matters near the point where the bound becomes
+linear. For instance, Theorem~\ref{thm:simple} gives $O(n)$ edges
+once $n\ge m^{1+(1-1/s)/k}$.
+
+For $L=2$, K\"odm\"on, Li and
+Zeng \cite[Theorem~1.1]{KLZ} proved the threshold bound $2-1/s$
+even when the branch vertices must lie on the $m$-side. They
+showed that no smaller exponent works for all $t$. Jiang and
+Longbrake \cite[Section~6.1, p.~27]{JL} observed that the same
+method with their Proposition~6.1 gives Theorem~\ref{thm:simple}
+for $L=2$ throughout the range $m\le n$.
+
+Theorem~\ref{thm:multi} for $L=2$ follows from the classical
+pair count. Indeed, join pairs on the $m$-side with at least
+$|E(F)|$ common neighbours. This graph has no clique of order
+$|V(F)|$, since we could choose distinct subdivision vertices
+greedily. By Tur\'an's theorem each neighbourhood of size $D$
+on the $m$-side contains at least $c_F D^2-O(D)$ missing pairs
+for a constant $c_F>0$. Each such pair is counted fewer than
+$|E(F)|$ times. Summing and using Cauchy--Schwarz gives
+$O(m\sqrt n+n)$ edges. Thus the new range of the two error-term
+bounds is $L\ge4$.
+
+For any fixed forbidden graph
+containing a cycle, a star with $n$ edges shows why a linear term
+is needed.
+
+We use the same proof to treat a larger class of patterns. For an
+$s$-uniform hypergraph $\mathcal H$ with possible repeated edges, its
+incidence graph has one vertex for each point and one for each edge
+occurrence. Adjacency means containment. We call a point belonging to
+every edge an \emph{apex}.
+
+\begin{theorem}\label{thm:inc}
+Let $\mathcal H$ be a fixed $s$-uniform hypergraph with an apex,
+where $s\ge2$. Suppose that its points can be partitioned into $s$
+classes, each edge meeting each class once. Then
+\[
+ \ex\bigl(m,n,\Inc(\mathcal H)^{(L)}\bigr)
+ =O\bigl(m^{1/2+(1-1/s)/L}\sqrt n+n\bigr).
+\]
+For $L=2$ the partition hypothesis may be dropped.
+\end{theorem}
+
+Taking $t$ copies of the same $s$-set gives
+Theorem~\ref{thm:simple}. For $L=2$ another example is obtained by
+adding one common point to every edge of an arbitrary graph, such
+as a triangle.
+
+The obstacle in counting paths is that a high-degree internal vertex
+can occur in many more paths than a low-degree vertex. We give each
+internal vertex a compensating weight. Section~\ref{sec:station}
+shows that the weights are compatible with every connected restriction
+and adapts the robust families of Jiang and Longbrake to this setting.
+Section~\ref{sec:paths} converts such families into disjoint paths
+of the required length. Section~\ref{sec:multi} proves
+Theorem~\ref{thm:multi} by joining two walks at their midpoint.
+Sections~\ref{sec:bip} and~\ref{sec:spider} use several walks from
+one point to prove Theorem~\ref{thm:inc}.
+
+\section{Counting trees in an irregular graph}\label{sec:station}
+
+Let $G_0$ have parts $M,N$ of sizes $m,n$ and $E_0$ edges. We may
+assume $E_0>0$. Set
+\[
+ a=\frac{E_0}{4m},\qquad b=\frac{E_0}{4n},\qquad d=b.
+\]
+Repeatedly remove vertices of current degree below $a$ in $M$ or
+below $b$ in $N$. The remaining graph $G$ has $E>E_0/2$ edges,
+since fewer than $ma+nb$ edges are lost.
+Use the same names for its two parts. We can take $d$ larger than
+any constant depending only on the forbidden graph, since otherwise
+$E_0=O(n)$. Write $D(v)$ for the degree in $G$ and set
+\[
+ \rho(v)=\begin{cases} a/D(v)&v\in M,\\ b/D(v)&v\in N.\end{cases}
+\]
+Thus $a\ge b=d$, $d\le m/4$, $D(v)\ge d$ and $0<\rho(v)\le1$.
+All these quantities stay fixed during the proof.
+
+\subsection{One measure for all the subtrees}
+
+Consider a labelled tree $T$ with a specified assignment of its two
+sides to $M,N$. Write $T_M,T_N$ for the corresponding sets of
+vertices. Give a homomorphism $\phi:T\to G$ respecting this assignment
+weight
+\begin{equation}\label{eq:weight}
+ w_T(\phi)=\prod_{u\in V(T)}\rho(\phi(u))^{\deg_T(u)-1},
+ \qquad Z_T=E a^{|T_N|-1}b^{|T_M|-1}.
+\end{equation}
+Use $w_T$ also for the sum of weights of a family. By a \emph{copy}
+we mean an injective homomorphism with the prescribed assignment.
+
+Choose a root of $T$ and send it to $v$ on its prescribed side with
+probability $D(v)/E$. Independently at each step send a child to a
+uniformly chosen neighbour of its parent. This is the branching random
+walk used in \cite[Section~2]{CKLL}. The probability of $\phi$ is
+\[
+ \frac1E\prod_{u\in V(T)}D(\phi(u))^{1-\deg_T(u)}
+ =\frac{w_T(\phi)}{Z_T}.
+\]
+In particular $Z_T$ is the total weight of all homomorphisms. The
+formula also holds for a single vertex. For instance, on the $M$
+side the weight is $\rho(v)^{-1}$ and the normalizing factor is $E/a$.
+
+The distribution is independent of the root. Rooting in any nonempty
+connected subtree $S$ and generating $S$ first shows that the
+restriction has exactly the distribution for $S$. Thus discarding
+all copies of $T$ whose restriction belongs to a family $\mathcal B$
+on $S$ costs a fraction at most
+\begin{equation}\label{eq:proj}
+                       w_S(\mathcal B)/Z_S
+\end{equation}
+of the total weight $Z_T$. At each step the chance of hitting any
+specified earlier vertex is at most $1/d$, so a random map is a copy
+with probability $1-O_T(1/d)$.
+
+\subsection{From weight to disjoint copies}
+
+We adapt the robust families in \cite[Definitions~3.1 and~3.5,
+Lemmas~3.4 and~3.6]{JL}. Fix a sufficiently large integer $\eta$.
+For an $h$-edge tree, $h\ge1$, set $H_h=\eta^{h^2}$. In a family of
+copies, partition the maps according to the images of all the labelled
+leaves. A class of weight at least $H_h$ is \emph{heavy}, and the
+others are \emph{light}. When restricting a family to a subtree, count
+each distinct restriction once and use the subtree's own weight.
+
+Splitting $T$ at a nonleaf $u$ gives one tree per component of $T-u$,
+each with $u$ and the incident edge restored. Call a family
+\emph{admissible} if, after every such split, the restriction to each
+piece has only light classes.
+
+A family is \emph{robust} if it has the following properties.
+\begin{enumerate}
+\item Every leaf vector occurring in it occurs on $\eta$ copies
+      disjoint outside their common leaves.
+\item Whenever $S\subset S'$ are nonempty connected subtrees
+      differing by one vertex, every occurring restriction to $S$
+      has at least $\eta$ distinct extensions to $S'$ in the family.
+\end{enumerate}
+The second property allows us to grow any occurring subtree, one
+vertex at a time, avoiding a bounded set of vertices.
+
+\begin{lemma}\label{lem:robust}
+Let $T$ have $h\ge2$ edges. An admissible family whose classes are
+all heavy contains a robust subfamily after deletion of weight at most
+$2c_T\eta Z_T/d$, where $c_T$ is the number of subtree pairs in the
+second property.
+\end{lemma}
+
+\begin{proof}
+Whenever the second property fails, take a witnessing restriction on
+$S$ and delete all remaining copies with that restriction. For a fixed
+pair $S,S'$ each restriction is used at most once. Conditional on the
+restriction, the new image is uniform on at least $d$ neighbours. The
+deleted copies use fewer than $\eta$ of these. Summing over
+restrictions, the total loss for this pair is at most $\eta Z_T/d$.
+
+Interleave these operations with deleting any remaining class of
+weight below $H_h/2$. Each such deletion costs at most what the
+extension deletions have already removed from the same class. This
+proves the asserted bound on total loss. The procedure terminates
+since each operation removes at least one copy.
+
+To see why the surviving classes supply disjoint copies, fix a leaf
+vector. If a maximal collection of copies disjoint off the leaves
+has fewer than $\eta$ members, their internal vertices form a set
+$W$ of size less than $\eta h$ meeting the interior of every copy
+in the class. Fix the image $v\in W$ of a nonleaf $u$. For the
+pieces $T_1,\ldots,T_j$ obtained by splitting at $u$, we have
+\begin{equation}\label{eq:split}
+ w_T(\phi)=\rho(v)^{j-1}\prod_{i=1}^j w_{T_i}(\phi|_{T_i})
+ \le\prod_{i=1}^j w_{T_i}(\phi|_{T_i}).
+\end{equation}
+Each piece now has all its leaf images fixed. Its class is light by
+admissibility. Summing over all tuples of restrictions, even those
+that cannot occur together, bounds the weight by
+$\prod_i H_{e(T_i)}$. Since the positive edge counts sum to $h$ and
+$j\ge2$, their squares sum to at most $(h-1)^2+1$. Summing over $u,v$
+bounds the entire class by
+\[
+ \eta h^2 \eta^{(h-1)^2+1}< H_h/2
+\]
+for sufficiently large $\eta$. This contradicts survival.
+\end{proof}
+
+\subsection{Moving a leaf}
+
+We record the elementary operation behind the linkage arguments of
+\cite[Lemmas~3.7--3.9]{JL}. Given an occurring leaf vector of a
+robust family on a tree with at least two edges, one can move any
+one leaf along a fresh path of any prescribed bounded even length.
+The other leaf images stay fixed and the new leaf vector still occurs.
+
+Let $x$ be the current leaf image. Include $x$ and every vertex
+already used on the moving path in a forbidden set of fewer than
+$\eta$ vertices. The first robustness property gives a copy with this
+leaf vector whose interior misses the set. In particular the
+neighbour $z$ of $x$ is fresh. Fix the whole tree except the leaf.
+The second property gives at least $\eta$ choices for its new
+image $x'$, so some choice lies outside the forbidden set. The
+step $xzx'$ extends the path, and we update the set before repeating.
+Only the successive steps, and the final leaf vector, need be
+kept. In all applications the forbidden set has size bounded in
+terms of the target graph and $L$. We choose $\eta$ larger than
+these bounds before choosing the minimum degree threshold.
+
+\section{Paths and their endpoints}\label{sec:paths}
+
+From here on $h$ counts paths or spiders, independently of the
+subscripts of $H_j$. Fix an integer $h$ larger than the order of
+the subdivision we want to embed. Let $R$ be the graph on $V(G)$ joining distinct vertices
+that have $h$ internally disjoint paths of length $L$ between them.
+Any prescribed bounded enlargement of $h$ is allowed. Call the
+endpoints of an edge of $R$ \emph{linked}.
+
+\begin{lemma}\label{lem:stretch}
+Suppose that a copy in a robust family of $j$-edge paths contains a
+segment of length $2l$, where
+\[
+        2\le j\le 2k,\qquad
+        \max(1,j-k)\le l\le\lfloor j/2\rfloor .
+\]
+The endpoints of the segment are linked.
+\end{lemma}
+
+\begin{proof}
+Let the segment run from $u$ to $v$. We will find a path of length
+$2k$ from $u$ to $v$ avoiding a prescribed bounded set $W$ disjoint
+from $\{u,v\}$. Keep the segment fixed and extend it on both sides
+within the family. By the second robustness property we can choose
+the new vertices outside $W$. This gives two paths from $u,v$ to
+the leaves $x,y$ with total length $j-2l$. Either may have length
+zero.
+
+Move $x$ while fixing $y$ by the operation above, using a path of
+length $2(k-j+l)$ to a new leaf $x'$. This length is nonnegative,
+and for length zero take $x'=x$. Avoid $W$ and the two paths just
+chosen except for the attachment at $x$. Now choose a member of the
+family with leaves $x',y$ whose interior avoids all these paths,
+$u,v$ and $W$. The resulting route has length
+\[
+                 (j-2l)+2(k-j+l)+j=2k.
+\]
+Its pieces meet only at their attachments. The interior of the
+initial segment was never required in the route, so $W$ was free to
+meet it. Repeating with earlier interiors added to $W$ gives the
+$h$ required paths.
+\end{proof}
+
+\subsection{The path families}
+
+For both starting sides define retained paths recursively, starting
+with all one-edge paths. For $2\le j\le L$ consider the copies of the
+$j$-edge path all of whose proper subpaths are retained. Here a
+subpath has at least one edge. Remove all heavy endpoint classes
+from this family and retain the rest. The definitions are unchanged
+by reversing the path.
+
+Let $\mathcal B_j$ be the removed family, with the starting side
+understood. It is admissible, since both pieces of any split are
+retained shorter paths. By Lemma~\ref{lem:robust} there is a robust
+subfamily $\mathcal B'_j$ with
+\begin{equation}\label{eq:discard}
+ \Prb(\text{a stationary $j$-edge walk belongs to }
+               \mathcal B_j\setminus\mathcal B'_j)
+ = O(1/d).
+\end{equation}
+A path that is not retained contains a member of some $\mathcal B_j$,
+as is seen by choosing a shortest unretained subpath. Thus in any
+fixed tree we can avoid all the losses in~\eqref{eq:discard} at
+total probability cost $O(1/d)$, by~\eqref{eq:proj}. The task is to
+avoid the robust families themselves.
+
+\section{Subdivisions of multigraphs}\label{sec:multi}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multi}]
+We may take $F$ to have $p\ge2$ vertices and $r\ge1$ edges on each
+pair. Suppose that $G$ contains no $F^{(L)}$. Then $R$ contains no
+$K_p$. Otherwise, using the clique vertices as branch vertices,
+choose the $r$ paths for each pair in turn, avoiding the remaining
+branch vertices and all earlier interiors. Each forbidden vertex
+rules out at most one of the $h$ candidate paths.
+
+We will find a positive fraction of stationary $L$-edge walks
+starting in $M$ that are retained paths. First we arrange that within
+each half of the walk the endpoints of every two-edge segment are
+unlinked. Then we join the two halves so that the vertices at every
+equal distance from the midpoint are also unlinked.
+
+\paragraph{Choosing one half.}
+Take $\varepsilon=1/(16(p-1))$. Temporarily delete an edge $ux$ if
+among the current neighbours of $u$ there are fewer than
+$\varepsilon D(u)$ vertices $y\ne x$ with $xy\notin E(R)$.
+Use either endpoint that allows the deletion, and charge it to that
+endpoint. The degree $D(u)$ always refers to $G$. Continue
+until no deletion is possible. For each remaining edge $ux$,
+at least $\varepsilon D(u)$ remaining neighbours $y\ne x$ of $u$
+then satisfy $xy\notin E(R)$.
+
+If $q$ deletions are charged to $u$, list the corresponding neighbours
+in deletion order. Each has fewer than $\varepsilon D(u)$ later
+nonneighbours in $R$, since all later vertices were available at
+its deletion. By Tur\'an's theorem the number of missing edges of
+$R$ on this list is at least $q^2/(2(p-1))-q/2$. Hence
+\[
+              q\le 2(p-1)\varepsilon D(u)+p-1.
+\]
+Summing over $u$ and using $D(u)\ge d$ shows that at least half the
+edges remain for large $d$.
+
+Call a $k$-edge walk acceptable if it is simple, uses only remaining
+edges and has unlinked endpoints on every two-edge segment. The
+first edge of a stationary walk is uniform. At each further step the
+conditional chance of staying on remaining edges, avoiding a link
+and avoiding all earlier vertices is at least
+$\varepsilon-k/d\ge\varepsilon/2$. Thus the probability of an
+acceptable walk from either starting side is at least
+\[
+                   \gamma=\tfrac12(\varepsilon/2)^{k-1}.
+\]
+This argument uses the remaining edges only to specify an event in
+the original walk.
+
+\paragraph{Joining the halves.}
+Generate the $2k$-edge walk from its midpoint $v$. The two halves
+are independent $k$-edge walks from $v$. Let $g(v)$ be the
+conditional probability that a given one is acceptable.
+
+Take $Q$ so large that every $k$-colouring of the pairs of a $Q$-set
+has a monochromatic $p$-set. In any list of $Q$ acceptable walks
+from $v$ there are two for which the vertices at equal positive
+depths are never linked. Otherwise colour each pair by a witnessing
+depth. A monochromatic $p$-set would give a clique in $R$, since a
+link has distinct endpoints.
+
+Sample $Q$ walks independently from the law conditional on
+acceptance when $g(v)>0$. By symmetry and the union bound a specified pair
+has the desired property with probability at least $1/\binom Q2$.
+The unconditional probability of two acceptable halves with this
+property is therefore at least
+\[
+              \frac{\E g(v)^2}{\binom Q2}
+              \ge \frac{\gamma^2}{\binom Q2}.
+\]
+The depth-one condition deals with the two-edge segment at the
+junction. Discarding nonsimple walks costs $O(1/d)$.
+
+\paragraph{Why the path survives.}
+No segment of length $2\le j\le k+1$ belongs to $\mathcal B'_j$.
+Otherwise Lemma~\ref{lem:stretch} with $l=1$ would give linked
+endpoints on a two-edge segment. A segment of length $j>k+1$
+reaches at least $j-k$ edges into each half. If it belonged to
+$\mathcal B'_j$, the same lemma with $l=j-k$ would give a link
+at equal depths on the two halves. This is the reason to test all
+depths at the midpoint.
+
+By~\eqref{eq:discard}, only another $O(1/d)$ of the probability can
+be lost. Hence a positive fraction of the original walks are retained
+paths. Each ordered pair of endpoints in $M$ has retained weight
+less than $H_L$. It follows that
+\[
+            E a^{k-1}b^k=O(m^2),\qquad
+            E_0^{2k}=O(m^{k+1}n^k).
+\]
+This gives the first theorem above the linear threshold.
+\end{proof}
+
+\section{When the branch graph is bipartite}\label{sec:bip}
+
+For Theorem~\ref{thm:inc} the branch graph is itself bipartite.
+This gives us more information than the absence of a clique in $R$.
+We use it to retain almost all paths, a fact that will be useful
+when many paths must be chosen at once.
+
+\begin{lemma}\label{lem:diffuse}
+If $R$ contains no $K_{u,v}$ for fixed $u,v$, the endpoints of
+any stationary walk of fixed length at least two are linked with
+probability $o(1)$ as $d\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Condition on the vertex after the first step. The two endpoints are
+independent, and each endpoint distribution has all atoms at most
+$1/d$, by considering its last step from the conditioning vertex
+outwards.
+
+For these two distributions let $c$ be the link probability.
+Draw $u$ samples from the first and $v$ from the second, all
+independently. The probability that all cross pairs are linked is
+at least $c^{uv}$. Indeed the expected second-side mass of the
+common neighbourhood of the first $u$ samples is at least $c^u$
+by convexity. Raising the mass to the power $v$ and averaging gives
+the claim. Some two samples must coincide for this event to occur,
+which has probability at most $\binom{u+v}2/d$. This bounds $c$
+uniformly in the conditioning vertex.
+\end{proof}
+
+Assume henceforth that $G$ contains no $\Inc(\mathcal H)^{(L)}$.
+We may discard isolated points of $\mathcal H$, since a copy in
+the minimum degree regime leaves enough vertices for them. Take $h$
+larger than the entire number of vertices in this subdivision.
+The same greedy argument as in Section~\ref{sec:multi} shows that $R$
+contains no copy of $\Inc(\mathcal H)$, hence no complete bipartite
+graph large enough to contain it.
+
+For every $2\le j\le L$, Lemma~\ref{lem:stretch} applied to a
+fixed segment of length $2\max(1,j-k)$ in a path from
+$\mathcal B'_j$ gives a link. Lemma~\ref{lem:diffuse} bounds the
+probability of this link by $o(1)$. Together with~\eqref{eq:discard}
+this proves that, in a branching random walk on any fixed tree,
+with probability $1-o(1)$ the map is a copy and every path of
+length at most $L$ is retained.
+
+\section{Several paths from one point}\label{sec:spider}
+
+An $s$-legged spider is a tree made of $s$ paths starting at one
+centre and otherwise disjoint. For $s=2$ we mark the centre of the
+resulting path. Let $T$ be the spider with every leg of length $L$,
+centre and all leaves in $M$. We seek many copies of $T$ with a
+bound on the weight of those with the same $s$ leaves. This will
+replace the count of endpoint pairs by a count of $s$-tuples.
+
+\subsection{Which part of a spider can be heavy?}
+
+Start with the copies of $T$ in which every path of length at most
+$L$ is retained. For $\boldsymbol\ell=(\ell_1,\ldots,\ell_s)$
+with $1\le\ell_i\le L$, let $T_{\boldsymbol\ell}$ be the subtree
+consisting of the first $\ell_i$ edges of each leg. Process these
+subtrees in increasing order of their number of edges, breaking
+ties arbitrarily. At each step take the distinct restrictions to
+$T_{\boldsymbol\ell}$ of the copies still present. Let
+$\mathcal F_{\boldsymbol\ell}$ be the union of the heavy leaf
+classes in this projection, using $w_{T_{\boldsymbol\ell}}$.
+Discard every full copy giving such a restriction. Once a subtree
+has been processed, its remaining classes stay light.
+
+Suppose two legs have $\ell_i+\ell_j\le L$. For fixed leaves,
+use these two legs as a single path, then attach all the other
+legs at its centre. Each path has fixed endpoints once the first
+path is chosen. The weight is at most the product of the path weights,
+since the extra factor at the centre is $\rho^{s-2}\le1$.
+Thus the class has weight less than
+\[
+ H_{\ell_i+\ell_j}\prod_{\nu\ne i,j} H_{\ell_\nu}
+ \le H_{\ell_1+\cdots+\ell_s}.
+\]
+This includes $s=2$. Hence $\mathcal F_{\boldsymbol\ell}$ is empty
+unless every pair of lengths sums to more than $L$.
+
+In the remaining case the family is admissible. Splitting at the
+centre gives retained paths. Splitting inside one leg gives a
+retained path and a shorter spider already processed. By
+Lemma~\ref{lem:robust} we have a robust subfamily
+$\mathcal F'_{\boldsymbol\ell}$ with loss of probability $O(1/d)$
+on the subtree. By~\eqref{eq:proj} this also bounds the cost of this
+loss on $T$.
+
+\subsection{Choosing the branch vertices}
+
+The internal vertices of a new spider must be fresh, but some of
+its leaves may have been chosen much earlier. The following
+flexibility in the positions of those leaves is useful.
+
+\begin{lemma}\label{lem:targets}
+Consider a member of $\mathcal F'_{\boldsymbol\ell}$. On leg $i$
+mark the vertex at an even distance $d_i$ from the centre, where
+\[
+                \max(0,2\ell_i-L)\le d_i\le\ell_i .
+\]
+There are $h$ spiders with all legs of length $L$ having the marked
+vertices as their leaves and disjoint outside those leaves.
+\end{lemma}
+
+\begin{proof}
+At most one $d_i$ can be zero since $\ell_i+\ell_j>L$ for $i\ne j$.
+The marks are therefore distinct. Let $W$ be a bounded set disjoint
+from them. Fix the connected subtree from the centre up to the marks
+and extend it within the family, choosing new vertices outside $W$.
+For each leg keep the resulting outer path from its mark to its leaf,
+of length $\ell_i-d_i$. These paths are mutually disjoint, even if
+one starts at the original centre.
+
+Move the leaves in turn along fresh paths of lengths
+$L-2\ell_i+d_i$, keeping all other current leaves fixed. Each of
+these lengths is even and nonnegative. Let $U$ consist of the marks and the vertices of the retained
+and growing paths, including their current tips. At every step
+$|U|\le\sum_i(1+L-\ell_i)\le sL$. Use $W\cup U$ as the
+forbidden set for the new vertices.
+Finally choose a member with the resulting leaf vector whose
+interior avoids the same sets. This is possible by robustness. Its
+leg $i$ extends to the mark by the two paths kept on that leg. The
+total length is
+\[
+          \ell_i+(L-2\ell_i+d_i)+(\ell_i-d_i)=L.
+\]
+The initial subtree up to the marks is discarded. In particular it
+does not matter whether its unmarked vertices were in $W$. Repeating
+with the previous interiors added to $W$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inc}]
+It remains to find a positive proportion of copies surviving all
+the spider deletions. From a common centre take $Q$ independent
+walks of length $L$, where $Q$ is a sufficiently large constant.
+Keep their order. For any $s$ of the walks in increasing order, colour
+the $s$-set by a vector $\boldsymbol\ell$ if the corresponding
+initial legs form a member of $\mathcal F'_{\boldsymbol\ell}$. Use
+any witnessing vector if there is a choice. Leave the $s$-set
+uncoloured if no such vector exists.
+
+Suppose the walks are simple and disjoint outside their centre.
+If all $s$-sets were coloured, the finite hypergraph Ramsey theorem
+would give $2|V(\mathcal H)|+1$ walks in their original order with
+a common colour on all $s$-sets. We use only $L^s$ possible colours,
+so $Q$ can be fixed before the degree threshold. We show that these
+walks would give a forbidden copy.
+
+First suppose that the points of $\mathcal H$ admit the partition
+in the theorem. Apart from isolated points, the class containing the
+apex is a singleton. Assign the classes to the $s$ positions of
+$\boldsymbol\ell$. If a length is one, give its position to the apex.
+There is at most one such length. Choose an even positive distance
+$d_i=2\lfloor\ell_i/2\rfloor$ in every other position, and use the
+same rule for the apex, giving distance zero when its length is one.
+These distances satisfy Lemma~\ref{lem:targets}, since an odd
+$\ell_i$ is at most $L-1$.
+
+Assign a separate walk to each point, taking the classes in
+consecutive blocks in their assigned order. Represent a point of
+class $i$ by the vertex at distance $d_i$ on its walk. These
+vertices are distinct, and every edge selects one walk from each
+block. Lemma~\ref{lem:targets} therefore applies to every edge with
+the same representatives for shared points.
+
+Now let $L=2$ and allow any hypergraph with an apex. If all lengths
+are two, represent all points at distance two on separate walks.
+Otherwise precisely one length is one, say in position $i$. Use the
+common centre for the apex. Number the walks in the homogeneous list
+starting at one. Represent the other points at distance two on
+distinct even-indexed walks. For an edge with chosen indices
+$2r_1<\cdots<2r_{s-1}$, insert the walk with index $2r_1-1$
+if $i=1$, or $2r_{i-1}+1$ if $i>1$. This puts an unused walk
+in position $i$, even when $i=s$.
+The mark on this walk is the common centre. The walk may change
+from edge to edge since the marked vertex stays the same.
+
+In each case, for every edge occurrence take one spider from
+Lemma~\ref{lem:targets} whose interior avoids all point
+representatives and all interiors chosen earlier. The representatives
+and earlier interiors together use fewer than $h$ vertices by our
+choice of $h$. Each vertex outside the current leaf set rules out at
+most one candidate spider. The spider centres represent
+the edge occurrences, so the resulting copy is
+$\Inc(\mathcal H)^{(L)}$, a contradiction.
+
+The constants $h$ and $Q$ depend only on $\mathcal H$ and $L$.
+Choose $\eta$ next, then the lower threshold for $d$.
+For the given host, fix all the deletions and extractions before
+sampling. The discarded families
+$\mathcal L_{\boldsymbol\ell}=\mathcal F_{\boldsymbol\ell}
+\setminus\mathcal F'_{\boldsymbol\ell}$ are now fixed.
+
+Choose the centre at random in $M$ with probability $D(v)/E$.
+With probability $1-O(1/d)$ the $Q$ walks form an injective spider.
+At least one $s$-set is then uncoloured. Each fixed increasing
+$s$-tuple has the same law as the ordered legs of $T$. By the union
+bound the random map on $T$ therefore avoids all the
+robust families with probability at least
+$(1-O(1/d))/\binom Qs$. The initial exclusions in
+Section~\ref{sec:bip} cost $o(1)$. By~\eqref{eq:proj}, a restriction
+falls in any one $\mathcal L_{\boldsymbol\ell}$ with probability
+$O(1/d)$. There are only finitely many vectors, so excluding
+all these events still leaves a positive proportion. Every
+remaining uncoloured tuple survives. At a first deletion its prefix would belong to
+$\mathcal F_{\boldsymbol\ell}$ and, as the extraction losses are
+excluded, to $\mathcal F'_{\boldsymbol\ell}$. This would give it a
+colour. Thus a fixed positive proportion survives.
+
+The final vector $(L,\ldots,L)$ was itself processed, so each
+surviving class on the $s$ leaves has weight below $H_{Ls}$.
+There are at most $m^s$ such classes. Since $T$ has $ks+1$ vertices
+assigned to $M$ and $ks$ to $N$, we obtain
+\[
+                Ea^{ks-1}b^{ks}=O(m^s),\qquad
+                E_0^{2ks}=O(m^{ks+s-1}n^{ks}).
+\]
+Taking roots and including the linear regime proves the theorem.
+\end{proof}
+
+\paragraph{Odd lengths.}
+The question in \cite[Section~6.2]{JL} remains open.
+Two steps use parity. The endpoints of a two-edge segment, like
+the ends of two walks of equal length from a common centre, lie
+on the same side. An odd-length path cannot link them. Also, in
+Lemma~\ref{lem:targets}, the required move has length
+$L-2\ell_i+d_i$. For odd $L$ and a mark at the centre ($d_i=0$)
+this is odd, beyond the reach of our two-edge moves.
+
+\paragraph{Use of AI.}
+AI assisted with the research, proofs, exposition and verification.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{CKLL}
+D. Conlon, J.~H. Kim, C. Lee and J. Lee.
+\doi{10.1112/jlms.12142}{Some advances on Sidorenko's conjecture}.
+\emph{J. Lond. Math. Soc.} (2) \textbf{98} (2018), 593--608.
+\printdoi{10.1112/jlms.12142}.
+
+\bibitem{Jbip}
+O. Janzer.
+\doi{10.1137/19M1269798}{The extremal number of the subdivisions of the
+complete bipartite graph}.
+\emph{SIAM J. Discrete Math.} \textbf{34} (2020), 241--250.
+\printdoi{10.1137/19M1269798}.
+
+\bibitem{Jlong}
+O. Janzer.
+\doi{10.1112/blms.12404}{The extremal number of longer subdivisions}.
+\emph{Bull. Lond. Math. Soc.} \textbf{53} (2021), 108--118.
+\printdoi{10.1112/blms.12404}.
+
+\bibitem{JL}
+T. Jiang and S. Longbrake.
+\emph{Regularization and asymmetric extremal numbers of subdivisions}.
+Preprint (2025).
+\href{https://arxiv.org/abs/2507.03261v2}{arXiv:2507.03261v2}.
+
+\bibitem{KLZ}
+L. K\"odm\"on, A. Li and J. Zeng.
+\emph{Unbalanced Zarankiewicz problem for bipartite subdivisions with
+applications to incidence geometry}.
+Preprint (2024, revised 2025).
+\href{https://arxiv.org/abs/2412.10204v3}{arXiv:2412.10204v3}.
+
+\end{thebibliography}
+\end{document}

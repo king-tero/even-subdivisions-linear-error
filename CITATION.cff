@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using its results or proof techniques."
+title: "A linear error term for asymmetric extremal numbers of even subdivisions"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+license: Apache-2.0
+repository-code: "https://github.com/king-tero/even-subdivisions-linear-error"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "A linear error term for asymmetric extremal numbers of even subdivisions"
+  year: 2026
+  month: 12
