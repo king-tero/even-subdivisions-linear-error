@@ -1,6 +1,10 @@
 # A linear error term for asymmetric extremal numbers of even subdivisions
 
-**[Bernardo Quintero](https://orcid.org/0009-0001-4667-150X)** · [Article](even.pdf) · [LaTeX source](even.tex)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25543574.svg)](https://doi.org/10.5281/zenodo.25543574)
+
+**Bernardo Quintero** · [ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI:** [`10.5281/zenodo.25543574`](https://doi.org/10.5281/zenodo.25543574) · **certXiv:** [certxiv:2612.00174](https://certxiv.org/abs/certxiv:2612.00174)
+
+[Article](even.pdf) · [LaTeX source](even.tex)
 
 Let $m\le n$ be positive integers. Every forbidden pattern has at least one edge. How many edges can a bipartite graph with part sizes $m,n$ have if it has no copy of a given subdivision? We allow a copy in either orientation. In $F^{(L)}$ every edge of $F$ is replaced by an internally disjoint path of length $L$.
 
