@@ -1,0 +1,68 @@
+name: Verify the article package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rebuild_lean:
+        description: Build the Lean 4 sources and run leanchecker
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-and-hygiene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check distributed files and Lean hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --strict -c SHA256SUMS
+          if grep -rniE '\b(sorry|axiom|admit|native_decide|unsafe|partial|opaque|set_option|implemented_by|extern|MeasureTheory)\b' lean/EvenSubdiv.lean lean/EvenSubdiv/; then
+            echo "Forbidden Lean token found" >&2
+            exit 1
+          fi
+          if grep -rniE '\b(sorry|admit|native_decide|unsafe|partial|opaque|set_option|implemented_by|extern|MeasureTheory)\b' lean/Checks.lean; then
+            echo "Forbidden Lean token found in Checks.lean" >&2
+            exit 1
+          fi
+          echo "Manifest and Lean hygiene OK"
+
+  lean-sources:
+    if: github.event_name == 'workflow_dispatch' && inputs.rebuild_lean
+    needs: manifest-and-hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.34.1 targets and run leanchecker
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.34.1'
+          lake exe cache get
+          lake build
+          lake env leanchecker --fresh Checks

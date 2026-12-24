@@ -3,3 +3,7 @@
 *.out
 *.toc
 *.synctex.gz
+.lake/
+lean/.lake/
+.DS_Store
+__pycache__/
